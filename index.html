@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Temple Run 3D</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: #080e12;
+        touch-action: none;
+      }
+      canvas {
+        display: block;
+      }
+      .hud {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(6px);
+        color: #f9ecd0;
+        font-size: 13px;
+        z-index: 20;
+        min-width: 220px;
+      }
+      .hud b {
+        color: #ffd98f;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .row small {
+        opacity: 0.8;
+      }
+      .game-over {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgba(2, 5, 8, 0.76);
+        z-index: 30;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 180ms ease;
+      }
+      .game-over.show {
+        visibility: visible;
+        opacity: 1;
+      }
+      .panel {
+        background: rgba(0, 0, 0, 0.58);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        padding: 16px;
+        width: min(360px, 92vw);
+      }
+      .panel h2 {
+        margin: 0 0 10px;
+      }
+      .hud-controls {
+        display: flex;
+        gap: 8px;
+      }
+      button {
+        cursor: pointer;
+        border: none;
+        border-radius: 10px;
+        padding: 9px 12px;
+        background: #f0b84d;
+        color: #14100a;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hud">
+      <div><b>Temple Run 3D</b></div>
+      <div class="row"><span>Score</span><span id="score">0</span></div>
+      <div class="row"><span>Best</span><span id="best">0</span></div>
+      <div class="row"><span>Coins</span><span id="coins">0</span></div>
+      <div class="row"><span>Combo</span><span id="combo">1.0x</span></div>
+      <div class="row"><span>Speed</span><span id="speed">0</span></div>
+      <div class="row"><span>Beast Gap</span><span id="danger">0</span></div>
+      <div class="row"><small>Effect</small><small id="effect">None</small></div>
+      <div class="row"><small>Status</small><small id="pause-tag">Running</small></div>
+      <div class="hud-controls">
+        <button id="pause-btn">Pause (P)</button>
+      </div>
+      <div>Move: A/D or ←/→</div>
+      <div>Jump: Space / W / ↑ (swipe up on mobile)</div>
+      <div>Slide: S / ↓ (swipe down on mobile)</div>
+    </div>
+
+    <div class="game-over" id="game-over">
+      <div class="panel">
+        <h2>You were caught.</h2>
+        <p id="final-stats">Score: 0</p>
+        <button id="restart-btn">Run Again</button>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
